@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  <meta name="color-scheme" content="light">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="/assets/icons/site-favicon.png"
+  >
+
+  <meta
+    name="description"
+    content="A portable solar inverter designed to convert 12–15 V DC into a 30–35 V RMS, 60 Hz sinusoidal AC output with a target maximum output power of 7 W.
+"
+  >
+
+  <title>
+    Portable 7 W Solar Inverter | Cristian A. Guzman
+  </title>
+
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+
+  <link
+    rel="stylesheet"
+    href="/assets/css/style.css"
+  >
+</head>
+
+
+<body>
+
+  <a
+    class="skip-link"
+    href="#main-content"
+  >
+    Skip to content
+  </a>
+
+
+  <div class="site-frame">
+
+    <header class="site-header">
+  <div class="navigation-inner container">
+
+    <a class="branding" href="/" aria-label="Cristian A. Guzman homepage">
+  <svg class="brand-logo" aria-hidden="true">
+    <use href="/assets/images/global/logo-nav-bar-plain.svg#logo-navigation-bar"></use>
+  </svg>
+
+  <span class="brand-text">
+    <span class="brand-name">Cristian A. Guzman</span>
+    <span class="brand-subtitle">
+      Electrical &amp; Mechatronic Engineering
+    </span>
+  </span>
+</a>
+
+    <button
+      class="navigation-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Open navigation menu"
+      data-navigation-toggle>
+      <span class="navigation-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav
+      id="primary-navigation"
+      class="site-navigation"
+      aria-label="Primary navigation"
+      data-navigation
+      data-open="false">
+      <ul class="navigation-links">
+        <li>
+          <a href="/">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a href="/projects/" aria-current="page">
+            Engineering Projects
+          </a>
+        </li>
+
+        <li>
+          <a href="/art/">
+            Art
+          </a>
+        </li>
+
+        <li>
+          <a href="/about/">
+            About
+          </a>
+        </li>
+
+        <li>
+          <a href="/contact/">
+            Contact
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<button
+  class="navigation-backdrop"
+  type="button"
+  aria-label="Close navigation menu"
+  data-navigation-backdrop
+  hidden>
+</button>
+
+
+    <main id="main-content">
+      
+<article class="container section">
+
+  <div class="project-page">
+
+    <header class="project-header">
+
+      <h1 class="project-header__title">
+        Portable 7 W Solar Inverter
+      </h1>
+
+      <p class="project-header__date">
+        December 2026
+      </p>
+
+      <p class="project-header__summary">
+        A portable solar inverter designed to convert 12–15 V DC into a 30–35 V RMS, 60 Hz sinusoidal AC output with a target maximum output power of 7 W.
+
+      </p>
+
+    </header>
+
+
+    <figure class="project-hero">
+      <img
+        src="/projects/7w-solar-inverter/figures/7w-solar-inverter-hero.gif"
+        alt="Portable 7 W Solar Inverter"
+        class="project-hero__image"
+        decoding="async"
+        fetchpriority="high"
+        data-lightbox-standalone
+      >
+    </figure>
+
+
+    
+
+
+    <div class="prose project-body">
+      <h2>Overview</h2>
+<p>This project is a standalone solar inverter designed to convert a DC input of 12-15 V into a 60 Hz sinusoidal AC output (30–35 V RMS). The inverter employs a full-bridge (H-bridge) topology driven using unipolar sinusoidal pulse-width modulation (SPWM). The resulting waveform is passed through a low-pass filter to attenuate high-frequency switching components before being stepped up using a transformer.</p>
+<p>The system consists of two PCBs: the Main Board and the Front Panel Interface Board. The Main Board houses the power conversion circuit, input protection, fault detection and shutdown circuitry, buzzer, microcontroller, H-bridge, output filter, and transformer.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/7w-solar-inverter-thumbnail.jpg" alt="Handheld black solar inverter with illuminated green and red front-panel indicators." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">Fully assembled portable solar inverter with its custom 3D-printed enclosure and illuminated status indicators.</figcaption>
+</figure>
+<p>The Front Panel Interface Board provides separate controls for system power and inverter operation, along with LED indicators that communicate the operating status of the system.
+Both boards are housed within a custom enclosure designed in SolidWorks and fabricated using 3D printing.</p>
+<p>The project integrates analog circuit design, power electronics, circuit simulation in LTspice, PCB design, embedded firmware development, mechanical CAD modeling in SolidWorks, and 3D printing.</p>
+<h2>System Architecture</h2>
+<p>The high-level system architecture is illustrated in the block diagram below, showing the interconnections between the power conversion, protection, control, and user interface subsystems. The Main Board handles power conversion, voltage and current sensing, circuit protection, and system control, while the Front Panel Interface Board provides user controls and visual status indicators.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/inverter-block-diagram.svg" alt="Block diagram showing the solar array, input protection, voltage and current sensing, MOSFET H-bridge, low-pass filter, step-up transformer, microcontroller, gate drivers, and front-panel interface, with color-coded power and signal paths." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">System-level block diagram illustrating the hardware architecture, DC and AC power paths, and control and feedback signals of the portable solar inverter.</figcaption>
+</figure>
+<p>The system is designed to operate directly from solar panels without battery-based energy storage. The inverter operation is allowed only when the DC input voltage is within the specified range of 12–15 V. The control circuit remains operational at input voltages as low as 8 V, allowing the system to monitor the input voltage and indicate undervoltage conditions while preventing inverter operation.</p>
+<p>The electrical specifications and physical design constraints for the inverter are summarized in the table below.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Design Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DC Input Voltage Range</td>
+<td>12–15 V</td>
+</tr>
+<tr>
+<td>Nominal DC Input Voltage</td>
+<td>13.5 V</td>
+</tr>
+<tr>
+<td>Target Maximum Output Power</td>
+<td>7 W</td>
+</tr>
+<tr>
+<td>Estimated Full-Load Input Current</td>
+<td>0.75 A</td>
+</tr>
+<tr>
+<td>AC Output Voltage (RMS)</td>
+<td>30–35 V</td>
+</tr>
+<tr>
+<td>AC Output Voltage (Peak)</td>
+<td>42.4–49.5 V</td>
+</tr>
+<tr>
+<td>AC Output Voltage (Peak-to-Peak)</td>
+<td>84.9–99.0 V</td>
+</tr>
+<tr>
+<td>Output Frequency</td>
+<td>60 Hz</td>
+</tr>
+<tr>
+<td>Switching Frequency</td>
+<td>20 kHz</td>
+</tr>
+<tr>
+<td>Operating Mode</td>
+<td>Standalone (Off-Grid)</td>
+</tr>
+<tr>
+<td>Output Waveform</td>
+<td>Sinusoidal</td>
+</tr>
+<tr>
+<td>Target Output Voltage THD</td>
+<td>Less than 1%</td>
+</tr>
+<tr>
+<td>Modulation Technique</td>
+<td>Unipolar SPWM</td>
+</tr>
+<tr>
+<td>Battery-Based Energy Storage</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Maximum Dimensions (L × W × H)</td>
+<td>1.5 ft × 0.5 ft × 0.5 ft</td>
+</tr>
+<tr>
+<td>Maximum Weight</td>
+<td>2 lb.</td>
+</tr>
+</tbody>
+</table>
+<p>Table: Electrical design specifications and physical constraints for the portable solar inverter.</p>
+<p>The system is controlled by an AVR32EB32 microcontroller, which generates the PWM control signals for the MOSFET gate drivers, monitors the input voltage and inverter current, manages fault detection and shutdown, and controls the visual and audible (buzzer) status indicators.</p>
+<p>The Front Panel Interface Board features two switches that allow the user to independently control system power and enable or disable the inverter operation.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/front-panel-quick-demo.gif" alt="Animation showing the inverter&#39;s sun-shaped front-panel logo alternating between green and red illumination to indicate normal operating and fault conditions." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">Demonstration of the illuminated front-panel logo displaying the green and red system status lights.</figcaption>
+</figure>
+<p>The illuminated sun-shaped logo serves as a visual status indicator, working in conjunction with a buzzer to communicate operating conditions to the user. The green light indicates normal operating conditions, while a flashing red light alerts the user of detected faults, such as undervoltage, overvoltage, or overcurrent.</p>
+<h2>Inverter Circuit Design and Simulation</h2>
+<p>The inverter employs a single-phase full-bridge (H-bridge) topology consisting of four N-channel MOSFETs. The MOSFETs are driven using unipolar sinusoidal pulse-width modulation (SPWM), with a switching frequency of 20 kHz and a fundamental output frequency of 60 Hz. The circuit was modeled and simulated in LTspice.</p>
+<div class="project-gallery" data-gallery>
+<div class="project-gallery__viewport">
+<figure class="project-gallery__item" data-gallery-item>
+<img src="/projects/7w-solar-inverter/figures/h-bridge-gate-signals.png" alt="Four PWM voltage waveforms corresponding to MOSFETs M1 through M4, displayed alongside an LTspice schematic of a full-bridge inverter." class="project-gallery__image" loading="lazy" decoding="async" data-lightbox-image>
+<figcaption class="project-gallery__caption">LTspice simulation showing the four MOSFET gate-driver output voltage waveforms (about 2 cycles) and the corresponding H-bridge circuit schematic.</figcaption>
+</figure>
+<figure class="project-gallery__item" data-gallery-item>
+<img src="/projects/7w-solar-inverter/figures/h-bridge-output-waveforms.png" alt="LTspice plots showing the left and right H-bridge switching-node voltages in green and blue, respectively, and their differential PWM output in red, alongside the inverter schematic." class="project-gallery__image" loading="lazy" decoding="async" data-lightbox-image>
+<figcaption class="project-gallery__caption">Simulated H-bridge switching-node voltages and differential SPWM output waveform before the low-pass filtering stage.</figcaption>
+</figure>
+<div class="project-gallery__controls" data-gallery-controls hidden>
+<button class="project-gallery__button project-gallery__button--previous" type="button" data-gallery-previous aria-label="Show previous image"></button>
+<span class="project-gallery__counter" data-gallery-counter aria-live="polite"></span>
+<button class="project-gallery__button project-gallery__button--next" type="button" data-gallery-next aria-label="Show next image"></button>
+</div>
+</div>
+</div>
+<p>The two MOSFETs within each H-bridge leg (M1 &amp; M2, and M3 &amp; M4) are driven using complementary PWM signals with an inserted dead time. By controlling the switching states of both legs, the differential output voltage alternates between positive, zero, and negative voltage levels. The modulation of these switching states produces a waveform containing the 60 Hz fundamental component.</p>
+<p>To prevent <a href="https://www.analog.com/en/resources/glossary/shoot-through-current.html" target="_blank" rel="noopener noreferrer">shoot through</a>, a dead time was introduced between the complementary switching signals of each H-bridge leg. This interval allows one MOSFET to turn off before the complementary MOSFET is commanded to turn on. A nominal dead time of 400 ns was specified in the simulation.</p>
+<div class="project-gallery" data-gallery>
+<div class="project-gallery__viewport">
+<figure class="project-gallery__item" data-gallery-item>
+<img src="/projects/7w-solar-inverter/figures/h-bridge-dead-time-left-leg.png" alt="LTspice plots showing the falling gate-to-source voltage of M1 in red and the rising gate-to-source voltage of M2 in green, with cursors indicating an interval of approximately 213 ns." class="project-gallery__image" loading="lazy" decoding="async" data-lightbox-image>
+<figcaption class="project-gallery__caption">Simulated gate-to-source voltage waveforms of MOSFETs M1 and M2 (left leg), showing a dead-time interval of approximately 213 ns measured at a 1 V reference level.</figcaption>
+</figure>
+<figure class="project-gallery__item" data-gallery-item>
+<img src="/projects/7w-solar-inverter/figures/h-bridge-dead-time-right-leg.png" alt="LTspice plots showing the falling gate-to-source voltage of M3 in blue and the rising gate-to-source voltage of M4 in magenta, with cursors indicating an interval of approximately 228 ns." class="project-gallery__image" loading="lazy" decoding="async" data-lightbox-image>
+<figcaption class="project-gallery__caption">Simulated gate-to-source voltage waveforms of MOSFETs M3 and M4 (right leg), showing a dead-time interval of approximately 228 ns measured at a 1 V reference level.</figcaption>
+</figure>
+<div class="project-gallery__controls" data-gallery-controls hidden>
+<button class="project-gallery__button project-gallery__button--previous" type="button" data-gallery-previous aria-label="Show previous image"></button>
+<span class="project-gallery__counter" data-gallery-counter aria-live="polite"></span>
+<button class="project-gallery__button project-gallery__button--next" type="button" data-gallery-next aria-label="Show next image"></button>
+</div>
+</div>
+</div>
+<p>Due to the modeled MOSFET switching non-idealities, the resulting intervals measured from the gate-to-source voltage waveforms differed from the set value.
+Using a reference voltage of approximately 1 V, the simulated intervals were 213 ns and 228 ns for the left and right bridge legs, respectively, resulting in an average of approximately 221 ns.</p>
+<p>An RLC low-pass filter is connected to the H-bridge output to attenuate the high-frequency switching components while preserving the 60 Hz fundamental component.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/inverter-filtering-simulation.png" alt="Annotated LTspice schematic showing an RLC low-pass filter, transformer equivalent circuit, RC snubber, and resistive load. Three plots illustrate the raw PWM waveform, the filtered sinusoidal waveform, and the final stepped-up sinusoidal AC output." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">LTspice simulation illustrating the inverter output waveform at three stages: the raw H-bridge output, the RLC low-pass filter output, and the stepped-up AC output with the secondary side RC snubber.</figcaption>
+</figure>
+<p>The filtered waveform is then stepped up using a transformer with a primary-to-secondary turns ratio of approximately 1:4.7.
+An RC snubber connected across the transformer secondary further attenuates high-frequency ringing and switching transients, improving the quality of the final sinusoidal output waveform.</p>
+<h2>Circuit Protection and Sensing</h2>
+<p>Several circuit protection mechanisms were implemented to protect the system. As shown in the schematic below, the input protection stage incorporates a fuse for overcurrent protection, a TVS diode for transient suppression, and a P-channel MOSFET circuit for reverse-polarity protection.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/circuit-protection-block.png" alt="Circuit schematic containing an input fuse, TVS diode, power switch, P-channel MOSFET for reverse-polarity protection, gate-protection Zener diode, decoupling capacitors, and a filtered resistive voltage divider for input voltage sensing." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">KiCad schematic showing the solar input protection, power switching, and input voltage sensing circuits.</figcaption>
+</figure>
+<p>A voltage divider and an RC low-pass filter are used to scale and filter the protected solar input voltage before it is sampled by the microcontroller's ADC. The measured voltage is used to detect undervoltage and overvoltage conditions and determine whether inverter operation should be permitted.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/current-sense-block.png" alt="Circuit schematic showing a 10 mΩ high-side shunt resistor connected to an INA240A1 current-sense amplifier, with a direct output and a 1.6 kHz RC low-pass filter output routed to the microcontroller." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">KiCad schematic of the high-side inverter current sensing circuit, featuring a shunt resistor, current-sense amplifier, and filtered and unfiltered ADC signal paths.</figcaption>
+</figure>
+<p>A 10 mΩ high-side shunt resistor is used to measure the DC input current supplied to the H-bridge. The voltage drop across the shunt resistor is amplified using a special current-sense amplifier with enhanced PWM rejection. The amplifier output is routed directly to one ADC input and through an RC low-pass filter to a second ADC input, providing the microcontroller with both unfiltered and filtered current measurements for fault detection and protection.</p>
+<p>Note: Only selected portions of the complete circuit schematic are shown for brevity.</p>
+<h2>PCB Design and Assembly</h2>
+<p>Two custom PCBs were designed in KiCad: a four-layer Main Board and a two-layer Front Panel Interface Board. Together, the two boards contain more than 140+ electronic components.</p>
+<div class="project-gallery" data-gallery>
+<div class="project-gallery__viewport">
+<figure class="project-gallery__item" data-gallery-item>
+<img src="/projects/7w-solar-inverter/figures/both-pcbs-populated.jpg" alt="Two assembled green circuit boards held by hand. The larger Main Board contains a transformer and power conversion circuitry, while the smaller Front Panel Interface Board contains switches and LED indicators." class="project-gallery__image" loading="lazy" decoding="async" data-lightbox-image>
+<figcaption class="project-gallery__caption">Fully populated Main Board and Front Panel Interface Board after component assembly and before installation in the enclosure.</figcaption>
+</figure>
+<figure class="project-gallery__item" data-gallery-item>
+<img src="/projects/7w-solar-inverter/figures/both-pcbs-unpopulated.jpg" alt="Two unpopulated green printed circuit boards showing exposed solder pads, component footprints, silkscreen markings, and mounting holes." class="project-gallery__image" loading="lazy" decoding="async" data-lightbox-image>
+<figcaption class="project-gallery__caption">Main Board and Front Panel Interface Board after PCB fabrication and before component assembly.</figcaption>
+</figure>
+<div class="project-gallery__controls" data-gallery-controls hidden>
+<button class="project-gallery__button project-gallery__button--previous" type="button" data-gallery-previous aria-label="Show previous image"></button>
+<span class="project-gallery__counter" data-gallery-counter aria-live="polite"></span>
+<button class="project-gallery__button project-gallery__button--next" type="button" data-gallery-next aria-label="Show next image"></button>
+</div>
+</div>
+</div>
+<p>The Main Board was designed using a four-layer PCB stackup. The top copper layer is used primarily for signal and power routing, the second layer serves as a dedicated ground plane, the third layer provides ground and 5 V power distribution, and the bottom copper layer is used for additional signal routing.</p>
+<figure class="model-viewer-figure">
+  <div
+    class="model-viewer-wrapper"
+    data-model-viewer
+    aria-busy="true">
+<p><model-viewer
+      class="model-viewer"
+      src="/assets/projects/7w-inverter/models/solar-inverter-main-board.glb"
+      alt="Interactive 3D representation of the populated Main Board, including the transformer, MOSFET H-bridge, power conversion circuitry, microcontroller, and associated electronic components."
+      loading="lazy"
+      camera-controls
+      disable-pan
+      auto-rotate
+      rotation-per-second="-18deg"
+      camera-orbit="70.61deg 40.95deg 0.3176m"
+      tone-mapping="neutral"
+      shadow-intensity="2"
+      shadow-softness="1"
+      exposure="0.5"
+      touch-action="none">
+</model-viewer></p>
+<p><p
+      class="model-viewer-loading"
+      data-model-viewer-loading
+      role="status">
+Loading 3D model…
+</p></p>
+<p><p
+      class="model-viewer-hint"
+      data-model-viewer-hint
+      hidden>
+Drag to rotate • Scroll or pinch to zoom
+</p></p>
+<p><button
+      class="model-viewer-expand"
+      type="button"
+      data-model-viewer-expand
+      hidden>
+Expand view
+</button></p>
+<p><button
+      class="model-viewer-reset"
+      type="button"
+      data-model-viewer-reset
+      hidden>
+Reset view
+</button></p>
+  </div>
+<p><figcaption class="model-viewer-caption">
+Interactive 3D model of the Main Board PCB.
+</figcaption></p>
+</figure>
+<p>The Front Panel Interface Board uses a two-layer PCB stackup, with the top copper layer dedicated primarily to signal and power routing and the bottom copper layer serving as a ground plane.</p>
+<figure class="model-viewer-figure">
+  <div
+    class="model-viewer-wrapper"
+    data-model-viewer
+    aria-busy="true">
+<p><model-viewer
+      class="model-viewer"
+      src="/assets/projects/7w-inverter/models/front-panel-interface-board.glb"
+      alt="Interactive 3D model of the Front Panel Interface Board PCB."
+      loading="lazy"
+      camera-controls
+      disable-pan
+      auto-rotate
+      rotation-per-second="-18deg"
+      camera-orbit="10.61deg 80.95deg 0.18603245683417108m"
+      tone-mapping="neutral"
+      shadow-intensity="2"
+      shadow-softness="1"
+      exposure="0.5"
+      touch-action="none">
+</model-viewer></p>
+<p><p
+      class="model-viewer-loading"
+      data-model-viewer-loading
+      role="status">
+Loading 3D model…
+</p></p>
+<p><p
+      class="model-viewer-hint"
+      data-model-viewer-hint
+      hidden>
+Drag to rotate • Scroll or pinch to zoom
+</p></p>
+<p><button
+      class="model-viewer-expand"
+      type="button"
+      data-model-viewer-expand
+      hidden>
+Expand view
+</button></p>
+<p><button
+      class="model-viewer-reset"
+      type="button"
+      data-model-viewer-reset
+      hidden>
+Reset view
+</button></p>
+  </div>
+<p><figcaption class="model-viewer-caption">
+Interactive 3D representation of the Front Panel Interface Board showing the switches, status LEDs, connectors, and mounting holes used to integrate the board with the enclosure.
+</figcaption></p>
+</figure>
+<p>The board was designed as a separate module to allow the LEDs and switches to be positioned directly behind the enclosure's front panel, facilitating mechanical integration and user accessibility.</p>
+<h2>Mechanical Design</h2>
+<p>A custom two-piece enclosure was designed in SolidWorks to house and protect the circuit boards, connectors, and internal wiring while preventing accidental contact with exposed electrical components. A wave-like pattern was incorporated into the sides of the enclosure to improve grip, while the front panel features a custom logo illuminated by the LEDs on the Front Panel Interface Board.</p>
+<figure class="model-viewer-figure">
+  <div
+    class="model-viewer-wrapper"
+    data-model-viewer
+    aria-busy="true">
+<p><model-viewer
+      class="model-viewer"
+      src="/assets/projects/7w-inverter/models/solar-inverter-assembly.glb"
+      alt="Interactive CAD model of the portable solar inverter featuring a custom two-piece enclosure, wave-patterned gripping surfaces, front-panel controls, and a sun-shaped status indicator."
+      loading="lazy"
+      camera-controls
+      disable-pan
+      auto-rotate
+      rotation-per-second="-18deg"
+      camera-orbit="270.61deg 30.95deg 0.38603245683417108m"
+      tone-mapping="neutral"
+      shadow-intensity="2"
+      shadow-softness="1"
+      exposure="0.5"
+      touch-action="none">
+</model-viewer></p>
+<p><p
+      class="model-viewer-loading"
+      data-model-viewer-loading
+      role="status">
+Loading 3D model…
+</p></p>
+<p><p
+      class="model-viewer-hint"
+      data-model-viewer-hint
+      hidden>
+Drag to rotate • Scroll or pinch to zoom
+</p></p>
+<p><button
+      class="model-viewer-expand"
+      type="button"
+      data-model-viewer-expand
+      hidden>
+Expand view
+</button></p>
+<p><button
+      class="model-viewer-reset"
+      type="button"
+      data-model-viewer-reset
+      hidden>
+Reset view
+</button></p>
+  </div>
+<p><figcaption class="model-viewer-caption">
+Interactive 3D model of the portable solar inverter's mechanical assembly designed in SolidWorks.
+</figcaption></p>
+</figure>
+<p>Also, custom covers for the switches were designed after several design iterations to verify component fit and alignment. All the enclosure components were 3D printed using PLA filament.</p>
+<h2>Testing and Results</h2>
+<p>Following assembly, the inverter prototype was tested to evaluate its switching behavior and AC output waveform. The experimental measurements were compared with the LTspice simulation results, as summarized in the table below.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>LTspice Simulation</th>
+<th>Experimental Results</th>
+<th>Deviation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC Output Voltage (RMS)</td>
+<td>31 V</td>
+<td>34.73 V</td>
+<td>+12.03%</td>
+</tr>
+<tr>
+<td>AC Output Voltage (peak-to-peak)</td>
+<td>87.68 V</td>
+<td>99.2 V</td>
+<td>+13.14%</td>
+</tr>
+<tr>
+<td>Output Frequency</td>
+<td>60 Hz</td>
+<td>59.08 Hz</td>
+<td>-1.53%</td>
+</tr>
+<tr>
+<td>Switching Frequency</td>
+<td>20 kHz</td>
+<td>20 kHz</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Dead Time</td>
+<td>221 ns</td>
+<td>2 µs</td>
+<td>+805%</td>
+</tr>
+</tbody>
+</table>
+<p>Table: Comparison of LTspice simulation results and experimental measurements obtained from the inverter prototype.</p>
+<p>The largest discrepancy between the simulated and experimental results was observed in the dead time. The experimentally measured dead time was approximately 2 µs, compared with 221 ns in the LTspice simulation. This difference may be attributed to variations between the simulated and physical MOSFET characteristics, gate-driver propagation delays, and gate capacitance.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/inverter-scope-sinewave.jpg" alt="Oscilloscope screen displaying a yellow sinusoidal AC output waveform with measurements of 34.73 V RMS, 99.20 V peak-to-peak, and 59.08 Hz under no-load conditions." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">Oscilloscope measurement of the inverter&#39;s AC output waveform under no-load conditions, showing an RMS voltage of 34.73 V, a peak-to-peak voltage of 99.20 V, and a frequency of 59.08 Hz.</figcaption>
+</figure>
+<p>Despite the dead-time discrepancy, the experimental output closely resembled the simulated sinusoidal waveform, achieving 34.73 V RMS at 59.08 Hz under no-load conditions, with minimal visible ripple.</p>
+<figure class="project-figure">
+<img src="/projects/7w-solar-inverter/figures/inverter-final-demo.gif" alt="Animation demonstrating the assembled portable solar inverter operating with illuminated front-panel status indicators during functional testing." class="project-figure__image" loading="lazy" decoding="async" data-lightbox-standalone>
+<figcaption class="project-figure__caption">Demonstration of the assembled solar inverter during functional testing of the AC output waveform and front-panel controls.</figcaption>
+</figure>
+    </div>
+
+  </div>
+
+</article>
+
+
+
+
+  <div
+    class="model-viewer-lightbox"
+    data-model-viewer-lightbox
+    aria-hidden="true"
+    hidden>
+
+    <div
+      class="model-viewer-lightbox__backdrop"
+      data-model-viewer-lightbox-backdrop>
+    </div>
+
+    <div
+      class="model-viewer-lightbox__content"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expanded 3D model viewer"
+      tabindex="-1">
+
+      <button
+        class="model-viewer-lightbox__close"
+        type="button"
+        data-model-viewer-lightbox-close
+        aria-label="Close expanded 3D model">
+      </button>
+
+      <div
+        class="model-viewer-lightbox__stage"
+        data-model-viewer-lightbox-stage>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js">
+  </script>
+
+  <script
+    type="module"
+    src="/assets/js/model-viewer.js">
+  </script>
+
+
+
+<!-- Responsive Project Tables -->
+<script src="/assets/js/project-tables.js" defer></script>
+    </main>
+
+
+    
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-column">
+      <div class="footer-brand-name">Cristian A. Guzman</div>
+
+      <p class="footer-description">
+        Electrical & Mechatronic Engineering
+      </p>
+    </div>
+
+    
+      <div class="footer-column">
+        <h2 class="footer-heading">Connect</h2>
+
+        <ul class="footer-links">
+          
+            <li>
+              <a href="/contact/" data-email-open>Email</a>
+            </li>
+          
+
+          
+            <li>
+              <a href="https://www.linkedin.com/in/cristi4n-guzman/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+            </li>
+          
+
+          
+            <li>
+              <a href="https://github.com/Cristian-Ariel" target="_blank" rel="me noopener noreferrer">GitHub</a>
+            </li>
+          
+        </ul>
+      </div>
+    
+
+    <div class="footer-column">
+      <h2 class="footer-heading">Navigate</h2>
+
+      <ul class="footer-links">
+        <li><a href="/projects/">Engineering Projects</a></li>
+        <li><a href="/art/">Art</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+
+    
+      <div class="footer-quote-container">
+        <p class="quote-text">“Look again at that dot. That&#39;s here. That&#39;s home. That&#39;s us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives. The aggregate of our joy and suffering, thousands of confident religions, ideologies, and economic doctrines, every hunter and forager, every hero and coward, every creator and destroyer of civilization, every king and peasant, every young couple in love, every mother and father, hopeful child, inventor and explorer, every teacher of morals, every corrupt politician, every &quot;superstar,&quot; every &quot;supreme leader,&quot; every saint and sinner in the history of our species lived there — on a mote of dust suspended in a sunbeam.”</p>
+
+        <p class="quote-author">
+          — Carl Sagan
+        </p>
+      </div>
+    
+
+    <p class="footer-copyright">
+      &copy; 2026 Cristian A. Guzman
+    </p>
+
+  </div>
+</footer>
+
+
+  </div>
+
+
+  <!--
+    Shared project-image lightbox.
+
+    The lightbox is included once at the site-layout level instead of
+    creating a separate lightbox for every project image or gallery.
+
+    JavaScript copies the selected image into this shared lightbox.
+
+    Gallery images can use the Previous / Next controls, while standalone
+    images such as the project hero or individual figures automatically
+    hide those controls.
+
+    The Full Resolution link opens the currently displayed original image
+    in a new browser tab so the browser can provide its native zooming and
+    panning behavior.
+  -->
+
+  <div
+    class="lightbox"
+    data-lightbox
+    hidden
+    aria-hidden="true"
+  >
+
+    <div
+      class="lightbox__backdrop"
+      data-lightbox-close
+    ></div>
+
+
+    <div
+      class="lightbox__content"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expanded project image"
+    >
+
+      <a
+        class="lightbox__full-resolution"
+        data-lightbox-full-resolution
+        href=""
+        target="_blank"
+        rel="noopener"
+        aria-label="Open full-resolution image in a new tab"
+        hidden
+      >
+        Full resolution
+        <span aria-hidden="true">↗</span>
+      </a>
+
+
+      <button
+        class="lightbox__close"
+        type="button"
+        data-lightbox-close
+        aria-label="Close expanded image"
+      ></button>
+
+
+      <button
+        class="lightbox__button lightbox__button--previous"
+        type="button"
+        data-lightbox-previous
+        aria-label="Show previous image"
+        hidden
+      ></button>
+
+
+      <span
+        class="lightbox__counter"
+        data-lightbox-counter
+        aria-live="polite"
+        hidden
+      ></span>
+
+
+      <button
+        class="lightbox__button lightbox__button--next"
+        type="button"
+        data-lightbox-next
+        aria-label="Show next image"
+        hidden
+      ></button>
+
+
+      <img
+        class="lightbox__image"
+        data-lightbox-expanded-image
+        src=""
+        alt=""
+      >
+
+    </div>
+
+  </div>
+
+  <dialog
+  class="email-modal"
+  data-email-modal
+  aria-labelledby="email-modal-title"
+>
+  <div class="email-modal__panel">
+
+    <button
+      class="email-modal__close"
+      type="button"
+      data-email-close
+      aria-label="Close email window"
+    >
+      ×
+    </button>
+
+    <h2
+      class="email-modal__title"
+      id="email-modal-title"
+    >
+      Email
+    </h2>
+
+    <p class="email-modal__text">
+      You can copy my email address below.
+    </p>
+
+    <div class="email-modal__address-row">
+
+      <span
+        class="email-modal__address"
+        data-email-address
+      ></span>
+
+      <button
+        class="button button--accent email-modal__copy"
+        type="button"
+        data-email-copy
+      >
+        Copy Email
+      </button>
+
+    </div>
+
+    <p
+      class="email-modal__status"
+      data-email-status
+      aria-live="polite"
+    ></p>
+
+  </div>
+</dialog>
+
+  <script
+    src="/assets/js/navigation.js"
+    defer
+  ></script>
+
+  <script
+    src="/assets/js/gallery.js"
+    defer
+  ></script>
+
+    <script
+  src="/assets/js/email-modal.js"
+  defer
+></script>
+
+</body>
+
+</html>

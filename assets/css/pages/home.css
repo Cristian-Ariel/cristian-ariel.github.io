@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    Home Page
    ========================================================================== */
@@ -6,31 +7,37 @@
 /* ----- Homepage Introduction -------------------------------------------- */
 
 .home-hero {
-  padding: 2rem 0 2.5rem;
+  padding: 1.5rem 0 2rem;
 }
 
 .home-hero__inner {
   display: flex;
 
-  flex-direction: column;
+  flex-direction: row-reverse;
   align-items: center;
+  justify-content: center;
+  gap: 0.1rem;          /* Space between introduction text and profile picture. */
 
   text-align: center;
 }
 
 .home-hero__photo {
-  width: 11rem;
+  flex-shrink: 0;
+
+  width: 10rem;
+  max-width: 100%;
   height: auto;
-  margin-bottom: 0.8rem;
+
   border-radius: 0.6rem;
 }
 
 .home-hero__copy {
-  max-width: 36rem;
+  min-width: 0;
+  max-width: 31rem;
 
   margin: 0;
 
-  font-size: 1.1rem;
+  font-size: 1.2rem; /* Desktop introduction font size. */
   line-height: 1.6;
 
   text-align: center;
@@ -39,6 +46,36 @@
 .home-hero__copy a,
 .home-hero__copy a:visited {
   color: var(--color-accent-on-light-background);
+}
+
+
+/*
+  Mobile homepage introduction.
+
+  Restore the vertically stacked layout, with the profile picture
+  above the introduction text.
+*/
+
+@media (max-width: 44rem) {
+  .home-hero {
+    padding: 0.4rem 0 1.5rem;
+  }
+
+  .home-hero__inner {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .home-hero__photo {
+    width: 8rem;
+  }
+
+  .home-hero__copy {
+    max-width: 36rem;
+
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
 }
 
 

@@ -24,11 +24,26 @@
   text-decoration: none;
 }
 
-.button:hover,
-.button:focus-visible {
+/* Native buttons and button-styled links share the same appearance. */
+button.button {
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.button:focus-visible,
+.button:active {
   border-color: var(--color-accent-dark);
   color: var(--color-accent-dark);
   text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    border-color: var(--color-accent-dark);
+    color: var(--color-accent-dark);
+    text-decoration: none;
+  }
 }
 
 .button--accent,
@@ -43,23 +58,38 @@
 }
 
 .button--accent {
+  --button-accent-glow:
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    0 0 10px rgb(0 255 221 / 0.65),
+    0 0 20px rgb(0 255 221 / 0.58);
+
   transition:
     border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-.button--accent:hover,
-.button--accent:focus-visible {
+.button--accent:focus-visible,
+.button--accent:active {
   border-color: var(--color-accent);
-
   color: var(--color-accent-on-light-background);
-
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.3),
-    0 0 10px rgb(0 255 221 / 0.65),
-    0 0 20px rgb(0 255 221 / 0.58);
-
+  box-shadow: var(--button-accent-glow);
   text-decoration: none;
+}
+
+/* Avoid persistent hover effects on touchscreens. */
+@media (hover: hover) and (pointer: fine) {
+  .button--accent:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-on-light-background);
+    box-shadow: var(--button-accent-glow);
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button--accent {
+    transition: none;
+  }
 }
 
 /* ----- Email Modal ------------------------------------------------------ */
@@ -634,6 +664,214 @@
 
 .project-body > p {
   margin-bottom: 1rem;
+}
+
+
+/* ----- Project Tables --------------------------------------------------- */
+
+/*
+  Native Markdown tables use the existing website color palette.
+  Keep the styling scoped to project content so other tables are unaffected.
+  Scrollable containers and expansion controls are handled separately.
+*/
+
+.project-body table {
+  width: 100%;
+
+  margin: 1rem auto 1.25rem;
+
+  border-collapse: collapse;
+
+  background: var(--color-background);
+  color: var(--color-text);
+
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.project-body table th,
+.project-body table td {
+  padding: 0.4rem 0.6rem;
+
+  border: 1px solid var(--color-border);
+
+  text-align: left;
+  vertical-align: top;
+}
+
+.project-body table thead th {
+  background: var(--color-navigation);
+  color: var(--color-accent);
+
+  font-weight: 700;
+}
+
+.project-body table tbody tr:nth-child(even) {
+  background: var(--color-surface);
+}
+
+
+/* ----- Responsive Project Tables --------------------------------------- */
+
+/*
+  project-tables.js wraps native tables without changing their contents.
+  The wrapper owns horizontal overflow, keeping the project page within
+  its normal width and the table readable on smaller screens.
+*/
+
+.project-table-scroll {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 1rem auto 1.25rem;
+
+  overflow-x: auto;
+}
+
+.project-body .project-table-scroll > table {
+  min-width: 28rem;
+  margin: 0;
+}
+
+/* Limit long descriptions without assigning fixed widths to short cells.
+   The browser still calculates column widths from their actual content.
+   Break unusually long unbroken strings only when necessary. */
+.project-body .project-table-scroll > table th,
+.project-body .project-table-scroll > table td {
+  white-space: normal;
+}
+
+/* Cap the content, not the table cell itself: the table layout may
+   distribute extra width to cells when filling its parent container. */
+.project-table__cell-content {
+  max-inline-size: 45ch;
+  overflow-wrap: anywhere;
+}
+
+/* On narrow screens, use intrinsic column widths instead of imposing a
+   fixed minimum table width. Long descriptions wrap at a smaller limit.
+   Small tables still fill the available width; wider tables scroll. */
+@media (max-width: 44rem) {
+  .project-body .project-table-scroll > table {
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    table-layout: auto;
+  }
+
+  .project-table__cell-content {
+    max-inline-size: 32ch;
+  }
+}
+
+.project-table-scroll:focus-visible {
+  outline: 2px solid var(--color-accent-dark);
+  outline-offset: 2px;
+}
+
+
+/* ----- Expandable Project Tables --------------------------------------- */
+
+/* Only tables enhanced by project-tables.js receive a height limit. */
+.project-table {
+  --project-table-preview-height: 300px;
+
+  width: 100%;
+  min-width: 0;
+  margin: 1rem auto 1.25rem;
+}
+
+.project-table > .project-table-scroll {
+  max-height: var(--project-table-preview-height);
+  margin: 0;
+  overflow: auto;
+}
+
+.project-table--expanded > .project-table-scroll {
+  max-height: none;
+}
+
+/* Keep the column labels visible while scrolling the compact table. */
+.project-body .project-table:not(.project-table--expanded) thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: inset 0 -1px var(--color-border);
+}
+
+/* ----- Project Table Footer -------------------------------------------- */
+
+/* Keep the caption and the shared accent button together beneath the table. */
+.project-table__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+
+  margin-top: 0.35rem;
+}
+
+.project-table__footer[hidden],
+.project-table__toggle[hidden] {
+  display: none;
+}
+
+/* Only layout and icon rules belong here. Button appearance is shared. */
+.project-table__toggle {
+  flex: 0 0 auto;
+  gap: 0.4rem;
+  margin-inline-start: auto;
+  white-space: nowrap;
+
+  /* Compact height on both desktop and touch devices. */
+  min-height: 1.65rem;
+  padding-block: 0.05rem;
+  line-height: 1.2;
+}
+
+.project-table__toggle::after {
+  content: "";
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+
+.project-table__toggle[aria-expanded="true"]::after {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+/* ----- Project Table Captions ------------------------------------------ */
+
+.project-body .project-table__caption {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+
+  color: var(--color-muted);
+
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the caption and button side by side on narrow screens.
+   The caption wraps in its own column; the button keeps its touch target. */
+@media (max-width: 32rem) {
+  .project-table__footer {
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 32rem), (any-pointer: coarse) {
+  .project-table__toggle {
+    min-width: 44px;
+  }
 }
 
 
