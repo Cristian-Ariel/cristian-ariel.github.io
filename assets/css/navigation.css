@@ -338,13 +338,14 @@
   .navigation-toggle {
     display: none;
   
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.65rem;
+    height: 2.65rem;
   
     align-items: center;
     justify-content: center;
   
-    border: 1px solid rgb(255 255 255 / 0.3);
+    /* Strengthen the mobile navigation button outline for better visibility. */
+    border: 1.7px solid rgb(255 255 255 / 0.6);
     border-radius: var(--radius-sm);
   
     background: transparent;
@@ -379,8 +380,9 @@
   .navigation-toggle-icon::after {
     display: block;
   
-    width: 1.25rem;
-    height: 0.125rem;
+    /* Slightly wider and thicker hamburger lines for better visibility. */
+    width: 1.4rem;
+    height: 0.145rem;
   
     border-radius: 999px;
   
@@ -397,16 +399,18 @@
     position: relative;
   }
   
+  /* Increase the vertical spacing between the hamburger lines. */
   .navigation-toggle-icon::before {
     position: absolute;
   
-    transform: translateY(-0.4rem);
+    transform: translateY(-0.5rem);
   }
   
+  /* Increase the vertical spacing between the hamburger lines. */
   .navigation-toggle-icon::after {
     position: absolute;
   
-    transform: translateY(0.4rem);
+    transform: translateY(0.5rem);
   }
   
   
@@ -621,17 +625,20 @@
       pointer-events: none;
     }
   
-    .navigation-links a {
+        .navigation-links a {
       display: flex;
-  
-      min-height: 2.75rem;
-  
+
+      /* Increase the touch target height to reduce accidental taps
+        when navigating on touchscreen devices. */
+      min-height: 3.5rem;
+
       align-items: center;
-  
-      padding: 0.6rem 1rem;
-  
+
+      /* Increase vertical spacing while preserving horizontal alignment. */
+      padding: 0.9rem 1rem;
+
       border-bottom: 0;
-  
+
       font-size: 1.1rem;
       line-height: 1.2;
     }
